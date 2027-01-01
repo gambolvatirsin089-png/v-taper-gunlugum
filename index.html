@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#101827">
+<link rel="manifest" href="manifest.webmanifest">
+<title>V-Taper Günlüğüm</title>
+<style>
+:root{--bg:#0b1220;--panel:#151f30;--panel2:#1c2a3e;--text:#f4f7fb;--muted:#a9b6c8;--accent:#8de0b1;--line:#2b3b52;--warn:#ffd28a}
+*{box-sizing:border-box}body{margin:0;background:linear-gradient(160deg,#101b2b,#080d16 70%);color:var(--text);font:16px system-ui,-apple-system,Segoe UI,sans-serif;padding:env(safe-area-inset-top) 14px calc(24px + env(safe-area-inset-bottom));max-width:760px;margin:auto}
+header{padding:22px 4px 12px}h1{font-size:26px;margin:0 0 5px}h2{font-size:19px;margin:0 0 12px}h3{font-size:16px;margin:0 0 8px}.sub,.muted{color:var(--muted);font-size:13px}
+nav{display:flex;gap:7px;overflow:auto;padding:8px 0 14px;position:sticky;top:0;background:#0b1220ee;z-index:5}
+nav button{white-space:nowrap;border:1px solid var(--line);background:var(--panel);color:var(--text);padding:10px 13px;border-radius:22px}
+nav button.active{background:var(--accent);color:#092014;border-color:var(--accent);font-weight:700}
+section{display:none}section.active{display:block}.card{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:15px;margin:0 0 12px}
+.grid{display:grid;grid-template-columns:repeat(2,1fr);gap:9px}.metric{background:var(--panel2);border-radius:12px;padding:12px}.metric b{display:block;font-size:21px;color:var(--accent)}
+label{display:block;color:var(--muted);font-size:13px;margin:10px 0 5px}input,select,textarea{width:100%;border:1px solid var(--line);border-radius:10px;background:#0d1726;color:var(--text);padding:11px;font:inherit}textarea{min-height:78px;resize:vertical}
+button.primary{background:var(--accent);color:#092014;border:0;border-radius:11px;padding:12px 15px;font-weight:750;width:100%;margin-top:12px}
+button.secondary{background:var(--panel2);color:var(--text);border:1px solid var(--line);border-radius:10px;padding:10px}
+.row{display:flex;gap:8px;align-items:center}.row>*{flex:1}.pill{display:inline-block;background:#23374a;color:var(--accent);padding:5px 9px;border-radius:20px;font-size:12px}
+ul{padding-left:19px;margin:8px 0}li{margin:5px 0}.day{padding:11px;border-radius:11px;background:var(--panel2);margin:7px 0}.day strong{display:block;margin-bottom:4px}
+.small{font-size:12px;color:var(--muted)}.entry{border-top:1px solid var(--line);padding:10px 0}.entry:first-child{border-top:0}
+a{color:var(--accent)}.notice{border-left:3px solid var(--warn);padding:9px 11px;background:#332b1d;border-radius:8px;color:#ffe4b7;font-size:13px}
+</style>
+</head>
+<body>
+<header><span class="pill">KİŞİSEL ANTRENMAN PANELİ</span><h1>V-Taper Günlüğüm</h1><div class="sub">Geniş omuz • güçlü sırt • gelişen kollar • kontrollü bel</div></header>
+<nav>
+<button class="active" data-tab="today">Bugün</button><button data-tab="log">Kayıt gir</button><button data-tab="plan">Yol haritam</button><button data-tab="history">Geçmiş</button>
+</nav>
+<section id="today" class="active">
+ <div class="card"><h2 id="welcome">Bugünkü durumun</h2><div class="sub" id="date"></div><div class="grid" style="margin-top:12px">
+  <div class="metric"><span class="small">Kalori hedefi</span><b>2.400</b><span class="small">kcal / başlangıç tahmini</span></div>
+  <div class="metric"><span class="small">Protein hedefi</span><b>155 g</b><span class="small">günlük</span></div>
+  <div class="metric"><span class="small">Karbonhidrat</span><b>280 g</b><span class="small">günlük</span></div>
+  <div class="metric"><span class="small">Yağ</span><b>69 g</b><span class="small">günlük</span></div>
+ </div></div>
+ <div class="card"><h2>Bugünün antrenmanı</h2><div id="todayWorkout"></div><button class="primary" onclick="showTab('log')">Bugünü kaydet</button></div>
+ <div class="card"><h2>Günlük kontrol</h2><div id="todaySummary" class="muted">Henüz bugüne ait kayıt yok.</div></div>
+ <div class="notice">2.400 kcal ve makrolar başlangıç tahminidir; kilo ortalaması, bel ölçüsü, performans ve toparlanmaya göre 2–3 haftada ayarlanmalıdır.</div>
+</section>
+<section id="log">
+ <div class="card"><h2>Günlük kayıt</h2>
+ <label>Tarih</label><input type="date" id="logDate">
+ <label>Antrenman</label><select id="workout"><option value="">Dinlenme / seçilmedi</option><option>Pazartesi – Sırt + Biceps</option><option>Salı – Göğüs + Omuz + Triceps</option><option>Çarşamba – Bacak + Karın</option><option>Perşembe – Omuz + Sırt</option><option>Cuma – Kol + Üst vücut</option><option>Aktif dinlenme / yürüyüş</option></select>
+ <label>Yaptığın hareketler, setler ve ağırlıklar</label><textarea id="exercises" placeholder="Örn. Lat pulldown 3×10, 35 kg; dumbbell curl 2×12, 8 kg"></textarea>
+ <div class="row"><div><label>Günlük kalori (tahmini)</label><input type="number" id="calories" placeholder="2400"></div><div><label>Protein (g)</label><input type="number" id="protein" placeholder="155"></div></div>
+ <div class="row"><div><label>Karbonhidrat (g)</label><input type="number" id="carbs" placeholder="280"></div><div><label>Yağ (g)</label><input type="number" id="fat" placeholder="69"></div></div>
+ <div class="row"><div><label>Su (litre)</label><input type="number" step=".1" id="water" placeholder="2.5"></div><div><label>Kilo (kg)</label><input type="number" step=".1" id="weight" placeholder="77.5"></div></div>
+ <div class="row"><div><label>Bel çevresi (cm, isteğe bağlı)</label><input type="number" step=".1" id="waist" placeholder="85"></div><div><label>Uyku (saat)</label><input type="number" step=".5" id="sleep" placeholder="8"></div></div>
+ <label>Beslenme / his / notlar</label><textarea id="notes" placeholder="Öğünler, enerji, pump, ağrı veya toparlanma notları..."></textarea>
+ <button class="primary" onclick="saveEntry()">Kaydı kaydet</button>
+ <p class="small">Kayıtlar bu tarayıcıda, bu cihazda tutulur. Tarayıcı verilerini silersen kayıtlar da silinebilir.</p>
+ </div>
+</section>
+<section id="plan">
+ <div class="card"><h2>Senin başlangıç profilin</h2><p>Erkek • 21 yaş • 175 cm • yaklaşık 77–78 kg • ağırlık antrenmanına yeni başlayan • çoğunlukla oturarak günlük yaşam.</p><p class="small">Geçmişte fiziksel iş yapmış olman efor deneyimi sağlar; ancak ağırlık tekniği ve tendon/eklem adaptasyonu yine kademeli olmalı.</p></div>
+ <div class="card"><h2>Haftalık yol haritası</h2>
+ <div class="day"><strong>Pazartesi · Sırt + Biceps</strong>Lat pulldown 2–3×10–12 · Seated row 2–3×10–12 · Chest-supported row 2×10–12 · Straight-arm pulldown 2×12–15 · Biceps curl 2×10–12 · Hammer curl 2×10–12</div>
+ <div class="day"><strong>Salı · Göğüs + Omuz + Triceps</strong>Incline dumbbell press 2–3×8–12 · Chest press 2×10–12 · Shoulder press 2×8–12 · Lateral raise 2–3×12–15 · Triceps pushdown 2×10–15</div>
+ <div class="day"><strong>Çarşamba · Bacak + Karın</strong>Leg press 2–3×10–12 · Leg curl 2×10–15 · Leg extension 2×10–15 · Romanian deadlift 2×8–10 (teknik öğrenerek) · Calf raise 2×12–15 · Plank 3 set</div>
+ <div class="day"><strong>Perşembe · Omuz + Sırt</strong>Lat pulldown 2×10–12 · One-arm cable row 2×10–12 · Lateral raise 2–3×12–15 · Reverse pec deck 2×12–15 · Face pull 2×12–15</div>
+ <div class="day"><strong>Cuma · Kol + Üst vücut (hafif)</strong>EZ curl 2×10–12 · Incline curl 2×10–12 · Rope pushdown 2×10–12 · Overhead triceps extension 2×10–12 · Lateral raise 2×12–15 · İsteğe bağlı hafif şınav 2 set</div>
+ <p class="small">Cumartesi ve pazar dinlenme. İlk 2 hafta hareket başına 2 setle başla. Programı ağrıya rağmen uygulama; gerekirse dinlenme günü ekle.</p>
+ </div>
+ <div class="card"><h2>İlerleme kuralları</h2><ul><li>Çoğu sette 2–3 tekrar yedekte bırak; her seti tükenişe götürme.</li><li>Hedef tekrar aralığının üst sınırına düzgün teknikle ulaşırsan sonraki sefer en küçük ağırlık artışını dene.</li><li>Büyük hareketlerde 2–3 dk, izolasyonlarda 60–90 sn dinlen.</li><li>İlk 2–3 hafta teknik ve alışma öncelikli. Beş günün hepsini ağır yapmak zorunda değilsin.</li></ul></div>
+ <div class="card"><h2>Beslenme başlangıç hedefi</h2><p><b>Yaklaşık 2.400 kcal:</b> Protein 155 g · Karbonhidrat 280 g · Yağ 69 g.</p><p>Bu kesin ihtiyaç değil, başlangıç denemesidir. 2–3 hafta sabah tartı ortalamasını ve bel ölçüsünü izle; veriye göre ayarla. Protein hedefini gün içine yay.</p></div>
+ <div class="card"><h2>Kafeinsiz antrenman içeceği</h2><p>Su + portakal suyu + pancar suyu + isteğe bağlı bal. 90–120 dakikalık seans boyunca yudumla. Normal terlemede tuzu otomatik artırma; sıcaklık ve ter kaybına göre sıvı al. Limon yerine az miktarda gıda tipi sitrik asit kullanılabilir, ancak limonun besinlerini sağlamaz.</p><p class="small">Pancar suyu pump garantisi değildir. Tansiyon/böbrek/kalp sorunu veya ilgili ilaç kullanımı varsa tuz ve pancar ürünlerini sağlık uzmanına danış.</p></div>
+ <div class="card"><h2>Takviyeler</h2><p>Kreatin monohidrat 3–5 g/gün isteğe bağlıdır. Whey yalnızca protein açığını kapatmak için gereklidir. Sitrülin isteğe bağlıdır; pump kanıtı sınırlı/değişkendir. Takviyeler zorunlu değildir.</p></div>
+</section>
+<section id="history"><div class="card"><h2>Kayıt geçmişin</h2><div id="entries"></div><button class="secondary" onclick="exportData()">Verilerimi dışa aktar (JSON)</button> <button class="secondary" onclick="clearData()">Tüm kayıtları sil</button></div></section>
+<script>
+const $=id=>document.getElementById(id);
+const today=new Date().toISOString().slice(0,10);
+$('date').textContent=new Date().toLocaleDateString('tr-TR',{weekday:'long',year:'numeric',month:'long',day:'numeric'});
+$('logDate').value=today;
+const days=['Pazar','Pazartesi','Salı','Çarşamba','Perşembe','Cuma','Cumartesi'];
+const plans={
+'Pazartesi':'Sırt + Biceps','Salı':'Göğüs + Omuz + Triceps','Çarşamba':'Bacak + Karın','Perşembe':'Omuz + Sırt','Cuma':'Kol + Üst vücut','Cumartesi':'Dinlenme','Pazar':'Dinlenme'
+};
+function getEntries(){try{return JSON.parse(localStorage.getItem('vtaper_entries')||'[]')}catch(e){return []}}
+function putEntries(a){localStorage.setItem('vtaper_entries',JSON.stringify(a))}
+function showTab(id){document.querySelectorAll('section').forEach(s=>s.classList.toggle('active',s.id===id));document.querySelectorAll('nav button').forEach(b=>b.classList.toggle('active',b.dataset.tab===id));if(id==='history')renderHistory();if(id==='today')renderToday();window.scrollTo(0,0)}
+document.querySelectorAll('nav button').forEach(b=>b.addEventListener('click',()=>showTab(b.dataset.tab)));
+function renderToday(){
+ const d=days[new Date().getDay()], workout=plans[d];
+ $('todayWorkout').innerHTML='<b>'+d+' · '+workout+'</b><p class="muted">'+(d==='Cumartesi'||d==='Pazar'?'Dinlenme, hafif yürüyüş veya mobilite.':'Yol haritasındaki bugünkü antrenmanı uygula; ilk haftalarda 2 setle başla.')+'</p>';
+ const e=getEntries().find(x=>x.date===today);
+ $('todaySummary').textContent=e?`Kayıt var · ${e.workout||'Antrenman seçilmedi'} · Kalori: ${e.calories||'—'} · Protein: ${e.protein||'—'} g · Su: ${e.water||'—'} L`:'Henüz bugüne ait kayıt yok.';
+}
+function saveEntry(){
+ const obj={};['logDate','workout','exercises','calories','protein','carbs','fat','water','weight','waist','sleep','notes'].forEach(k=>obj[k.replace('logDate','date')]=$(k).value);
+ if(!obj.date){alert('Lütfen tarih seç.');return}
+ const a=getEntries().filter(x=>x.date!==obj.date);a.push(obj);a.sort((x,y)=>y.date.localeCompare(x.date));putEntries(a);alert('Günlük kaydın bu cihaza kaydedildi.');showTab('today');
+}
+function renderHistory(){
+ const a=getEntries();$('entries').innerHTML=a.length?a.map(e=>`<div class="entry"><b>${e.date}</b><div class="muted">${e.workout||'Antrenman yok'} · ${e.calories||'—'} kcal · ${e.protein||'—'} g protein · ${e.weight||'—'} kg · Bel ${e.waist||'—'} cm</div><div>${(e.exercises||'')+' '+(e.notes||'')}</div></div>`).join(''):'Henüz kayıt yok. İlk kaydını ekle.';
+}
+function exportData(){const blob=new Blob([JSON.stringify(getEntries(),null,2)],{type:'application/json'});const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='v-taper-kayitlarim.json';a.click();URL.revokeObjectURL(a.href)}
+function clearData(){if(confirm('Bu cihazdaki tüm günlük kayıtlar silinsin mi?')){localStorage.removeItem('vtaper_entries');renderHistory();renderToday()}}
+renderToday();
+if('serviceWorker' in navigator && location.protocol.startsWith('http'))navigator.serviceWorker.register('./sw.js').catch(()=>{});
+</script>
+</body></html>
